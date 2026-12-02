@@ -4,6 +4,7 @@ using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 using Mawthooq.Application.Products.Queries.Common.Enums;
+using Mawthooq.Application.Products.Queries.Common.Pagination;
 using Mawthooq.Application.Products.Queries.UseCases.SearchProducts;
 using Mawthooq.Domain.SharedKernel.Enums;
 using Mawthooq.Infrastructure.AdoNet.Persistence.Connections;
@@ -16,10 +17,11 @@ namespace Mawthooq.Infrastructure.AdoNet.Queries.Products.SearchProducts
     {
         protected const string SelectWithPrimaryBarcode = """
 
-            SELECT TOP (@MaxResults)
+            SELECT
                 p.ProductId, p.TradeName, p.Sku, p.Status,
                 c.Name AS CategoryName,
-                ib.Value AS MatchedBarcode
+                ib.Value AS MatchedBarcode,
+                COUNT(*) OVER() AS TotalCount
 
             FROM
                 dbo.Products p
@@ -74,31 +76,44 @@ namespace Mawthooq.Infrastructure.AdoNet.Queries.Products.SearchProducts
         public abstract ProductSearchBy SearchBy { get; }
         protected abstract string Sql { get; }
 
-        public async Task<IReadOnlyList<ProductSearchResultDto>> SearchProductsAsync(SearchProductsQuery query, CancellationToken cancellationToken = default)
+        public async Task<PagedResult<SearchProductDto>> SearchProductsAsync(SearchProductsQuery query, CancellationToken cancellationToken = default)
         {
             ArgumentNullException.ThrowIfNull(query, nameof(query));
 
             SqlConnection connection = await _connectionProvider.GetConnectionAsync(cancellationToken);
 
+            int offset = (query.PageNumber - 1) * query.PageSize;
+
             await using SqlCommand command = new(Sql, connection);
-            command.Parameters.Add("@MaxResults", SqlDbType.Int).Value = query.MaxResults;
+            command.Parameters.Add("@Offset", SqlDbType.Int).Value = offset;
+            command.Parameters.Add("@PageSize", SqlDbType.Int).Value = query.PageSize;
             command.Parameters.Add("@SearchText", SqlDbType.NVarChar, 256).Value = $"{SqlLike.Escape(query.SearchText)}%";
 
-            List<ProductSearchResultDto> results = [];
+            List<SearchProductDto> items = new();
 
             await using SqlDataReader reader = await command.ExecuteReaderAsync(cancellationToken);
-            
+
+            int totalCount = 0;
             while (await reader.ReadAsync(cancellationToken))
             {
-                results.Add(new ProductSearchResultDto(
+                items.Add(new SearchProductDto(
                     reader.GetGuid(reader.GetOrdinal("ProductId")),
                     reader.GetString(reader.GetOrdinal("TradeName")),
                     reader.GetString(reader.GetOrdinal("Sku")),
                     reader.GetString(reader.GetOrdinal("MatchedBarcode")),
                     reader.GetString(reader.GetOrdinal("CategoryName")),
                     (Status)reader.GetByte(reader.GetOrdinal("Status"))));
+                totalCount = reader.GetInt32(reader.GetOrdinal("TotalCount"));
             }
-            return results;
+
+            var pagesCount = PagingMath.PagesCount(totalCount, query.PageSize);
+
+            return new PagedResult<SearchProductDto>(
+                    items,
+                    totalCount,
+                    query.PageNumber,
+                    query.PageSize,
+                    (byte)pagesCount);
         }
     }
 }
