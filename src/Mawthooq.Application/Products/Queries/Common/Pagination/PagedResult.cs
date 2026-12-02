@@ -5,14 +5,16 @@ using System.Threading.Tasks;
 
 namespace Mawthooq.Application.Products.Queries.Common.Pagination
 {
-    public sealed record PagedResult<T>
+    public  record PagedResult<T>
     (
         IReadOnlyList<T> Items,
 
-        int TotalCount,
+        int TotalItems,
 
         int PageNumber,
 
-        int PageSize
+        int PageSize,
+
+        int PagesCount
     );
 }

@@ -149,7 +149,14 @@ namespace Mawthooq.Infrastructure.AdoNet.Queries.Products.GetProducts
                     totalCount = reader.GetInt32(reader.GetOrdinal("TotalCount"));
                 }
 
-                return new PagedResult<GetProductsItemDto>(items, totalCount, query.PageNumber, query.PageSize);
+                var pagesCount = PagingMath.PagesCount(totalCount, query.PageSize);
+
+                return new PagedResult<GetProductsItemDto>(
+                    items,
+                    totalCount,
+                    query.PageNumber,
+                    query.PageSize,
+                    (byte)pagesCount);
             }
         }
         private static string MapSortColumn(ProductSortBy sortBy) => sortBy switch
