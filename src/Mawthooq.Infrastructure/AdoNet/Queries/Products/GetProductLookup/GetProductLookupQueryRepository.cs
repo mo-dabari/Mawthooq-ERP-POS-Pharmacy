@@ -27,7 +27,7 @@ namespace Mawthooq.Infrastructure.AdoNet.Queries.Products.GetProductLookup
 
             var whereSql = string.IsNullOrWhiteSpace(query.SearchText)
                 ? ""
-                : "WHERE p.TradeName LIKE @SearchText ESCAPE '\'";
+                : "WHERE p.TradeName LIKE @SearchText ESCAPE '\\'";
 
             string sql = $"""
                     SELECT TOP (@MaxResults)

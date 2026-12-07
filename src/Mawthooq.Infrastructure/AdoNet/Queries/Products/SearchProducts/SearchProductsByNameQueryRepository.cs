@@ -12,11 +12,12 @@ namespace Mawthooq.Infrastructure.AdoNet.Queries.Products.SearchProducts
         private const string ByNameSql = SelectWithPrimaryBarcode + """
 
         WHERE p.TradeName LIKE @SearchText ESCAPE '\'
-        ORDER BY p.TradeName, p.ProductId;
+        ORDER BY p.TradeName, p.ProductId
+        OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;
         """;
 
         public SearchProductsByNameQueryRepository(IDbConnectionProvider connectionProvider) : base(connectionProvider) { }
-        public override ProductSearchBy SearchBy => ProductSearchBy.Name;
+        public override ProductSearchBy SearchBy => ProductSearchBy.TradeName;
         protected override string Sql => ByNameSql;
     }
 }
