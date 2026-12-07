@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\Mawthooq.Presentation.Shared\Mawthooq.Presentation.Shared.csproj" />
+        <ProjectReference Include="..\Mawthooq.Application\Mawthooq.Application.csproj" />
+        <ProjectReference Include="..\Mawthooq.Infrastructure\Mawthooq.Infrastructure.csproj" />
+    </ItemGroup>
+</Project>
