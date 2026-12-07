@@ -201,9 +201,7 @@ namespace Mawthooq.Domain.Products
                 }
 
                 if (isIdentical)
-                    throw new DomainRuleViolationException(
-                        @$"A packaging version with the exact same unit configuration
-                        (Units, Conversion Rates, and Ranks) already exists for this product. Duplicate configurations are not allowed.");
+                    throw new DomainRuleViolationException("A packaging version with the exact same unit configuration (Units, Conversion Rates, and Ranks) already exists for this product. Duplicate configurations are not allowed.");
             }
 
             int version = _packagingVersions.Count > 0 ? _packagingVersions.Max(v => v.Version) + 1 : 1;
