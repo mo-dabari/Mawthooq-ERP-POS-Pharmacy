@@ -10,5 +10,6 @@ namespace Mawthooq.Application.Products.Queries.UseCases.SearchProducts
     public sealed record SearchProductsQuery(
         string SearchText,
         ProductSearchBy SearchBy,
-        int MaxResults = PagingDefaults.DefaultMaxResults);
+        int PageNumber = PagingDefaults.FirstPage,
+        int PageSize = PagingDefaults.DefaultPageSize);
 }

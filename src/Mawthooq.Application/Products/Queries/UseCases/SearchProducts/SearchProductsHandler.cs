@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Mawthooq.Application.Products.Queries.Common.Enums;
+using Mawthooq.Application.Products.Queries.Common.Pagination;
 
 namespace Mawthooq.Application.Products.Queries.UseCases.SearchProducts
 {
@@ -16,7 +17,7 @@ namespace Mawthooq.Application.Products.Queries.UseCases.SearchProducts
             _repositories = repositories.ToDictionary(repository => repository.SearchBy);
         }
 
-        public Task<IReadOnlyList<ProductSearchResultDto>> HandleAsync(
+        public async Task<PagedResult<SearchProductDto>> HandleAsync(
             SearchProductsQuery query,
             CancellationToken cancellationToken = default)
         {
@@ -24,9 +25,14 @@ namespace Mawthooq.Application.Products.Queries.UseCases.SearchProducts
 
             SearchProductsQueryValidator.Validate(query);
 
-            return _repositories.TryGetValue(query.SearchBy, out ISearchProductsQueryRepository? repository)
-            ? repository.SearchProductsAsync(query, cancellationToken)
-            : throw new NotSupportedException($"No search implementation is registered for '{query.SearchBy}'.");
+            if (!_repositories.TryGetValue(query.SearchBy, out ISearchProductsQueryRepository? repository))
+                throw new NotSupportedException($"No search implementation is registered for '{query.SearchBy}'.");
+
+            var result = await repository.SearchProductsAsync(query, cancellationToken);
+
+            PageGuard.EnsurePageExists(result, query.PageNumber);
+
+            return result;
         }
     }
 }

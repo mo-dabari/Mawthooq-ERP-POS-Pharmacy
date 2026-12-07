@@ -14,7 +14,7 @@ namespace Mawthooq.Application.Products.Queries.UseCases.GetProductDetails
             List<string> errors = new();
 
             if (RequiredValidator.ValidateAndCollect(query.ProductId, nameof(query.ProductId), errors))
-                GuidValidator.ValidateAndCollect(query.ProductId.Value, nameof(query.ProductId.Value), errors);
+                GuidValidator.ValidateAndCollect(query.ProductId.Value, nameof(query.ProductId), errors);
 
             if (errors.Count > 0) throw new ValidationException(errors);
         }

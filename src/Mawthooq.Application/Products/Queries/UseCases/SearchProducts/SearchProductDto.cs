@@ -6,7 +6,7 @@ using Mawthooq.Domain.SharedKernel.Enums;
 
 namespace Mawthooq.Application.Products.Queries.UseCases.SearchProducts
 {
-    public sealed record ProductSearchResultDto(
+    public sealed record SearchProductDto(
         Guid ProductId,
         string TradeName,
         string Sku,
