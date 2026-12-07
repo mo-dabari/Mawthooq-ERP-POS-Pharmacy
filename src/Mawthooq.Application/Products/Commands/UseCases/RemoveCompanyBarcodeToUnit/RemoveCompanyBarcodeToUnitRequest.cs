@@ -8,8 +8,8 @@ using Mawthooq.Domain.Products.Enums;
 namespace Mawthooq.Application.Products.Commands.UseCases.RemoveCompanyBarcodeToUnit
 {
     public record class RemoveCompanyBarcodeToUnitRequest(
-        ProductIdDto ProductId,
-        PackagingVersionIdDto PackagingVersionId,
+        Guid ProductId,
+        Guid PackagingVersionId,
         UnitOfMeasure Unit,
         BarcodeDto Barcode,
         byte[] RowVersion);

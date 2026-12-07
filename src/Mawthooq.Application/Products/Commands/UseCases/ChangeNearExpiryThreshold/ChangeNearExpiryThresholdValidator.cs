@@ -14,11 +14,10 @@ namespace Mawthooq.Application.Products.Commands.UseCases.ChangeNearExpiryThresh
         {
             List<string> errors = new();
 
-            if (RequiredValidator.ValidateAndCollect(request.ProductId, nameof(request.ProductId), errors))
-                GuidValidator.ValidateAndCollect(
-                    request.ProductId.Value,
-                    nameof(request.ProductId)
-                    , errors);
+            GuidValidator.ValidateAndCollect(
+                request.ProductId,
+                nameof(request.ProductId)
+                , errors);
 
             RangeValidator.ValidateRange(
                 request.NearExpiryThresholdInDays,

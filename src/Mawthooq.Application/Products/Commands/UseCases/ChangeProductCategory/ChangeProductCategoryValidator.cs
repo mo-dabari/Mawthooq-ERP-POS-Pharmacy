@@ -13,11 +13,9 @@ namespace Mawthooq.Application.Products.Commands.UseCases.ChangeProductCategory
         {
             List<string> errors = new();
 
-            if (RequiredValidator.ValidateAndCollect(request.ProductId, nameof(request.ProductId), errors))
-                GuidValidator.ValidateAndCollect(request.ProductId.Value, nameof(request.ProductId), errors);
+            GuidValidator.ValidateAndCollect(request.ProductId, nameof(request.ProductId), errors);
 
-            if (RequiredValidator.ValidateAndCollect(request.CategoryId, nameof(request.CategoryId), errors))
-                GuidValidator.ValidateAndCollect(request.CategoryId.Value, nameof(request.CategoryId), errors);
+            GuidValidator.ValidateAndCollect(request.CategoryId, nameof(request.CategoryId), errors);
 
             RowVersionValidator.ValidateAndCollect(request.RowVersion, errors);
 

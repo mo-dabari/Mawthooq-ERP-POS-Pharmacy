@@ -3,10 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using FluentAssertions;
+using Mawthooq.Application.Products.Commands.DTOs;
 using Mawthooq.Application.Products.Commands.Mappers;
-using Mawthooq.Application.Products.Commands.UseCases.AddingNewBarcodeToUnit;
 using Mawthooq.Application.Products.Commands.UseCases.AddPackagingVersion;
-using Mawthooq.Application.Products.Commands.UseCases.CreateProduct;
 using Mawthooq.Application.Products.Exceptions;
 using Mawthooq.Application.Tests.Products.TestHelpersProduct;
 using Mawthooq.Domain.Products;
@@ -52,7 +51,7 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.AddPackagingVers
                 .ReturnsAsync(newRowVersion);
 
             var request = new AddPackagingVersionRequest(
-                product.ProductId.ToDto(),
+                product.ProductId.ToDto().Value,
                 PackagingTemplate.SingleUnit,
                 new PackagingInformation(null, null, null, null, null, null, UnitOfMeasure.Capsule),
                 requestRowVersion);
@@ -82,7 +81,7 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.AddPackagingVers
                 .ReturnsAsync((null, null));
 
             var request = new AddPackagingVersionRequest(
-                ProductId.New().ToDto(),
+                ProductId.New().ToDto().Value,
                 PackagingTemplate.SingleUnit,
                 new PackagingInformation(null, null, null, null, null, null, UnitOfMeasure.Capsule),
                 [1, 1, 1]);

@@ -44,7 +44,7 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.AllowReturnIfOpe
                 .ReturnsAsync(newRowVersion);
 
             var request = new AllowReturnIfOpenedRequest(
-                product.ProductId.ToDto(),
+                product.ProductId.Value,
                 requestRowVersion);
 
             var response = await _sut.ExecuteAsync(request);
@@ -67,7 +67,7 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.AllowReturnIfOpe
                 .Setup(r => r.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync(((Product?)null, (byte[]?)null));
 
-            var request = new AllowReturnIfOpenedRequest(ProductId.New().ToDto(), [1, 1, 1]);
+            var request = new AllowReturnIfOpenedRequest(ProductId.New().Value, [1, 1, 1]);
 
             Func<Task> act = () => _sut.ExecuteAsync(request);
 

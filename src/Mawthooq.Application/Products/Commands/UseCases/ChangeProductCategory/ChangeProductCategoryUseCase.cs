@@ -8,7 +8,9 @@ using Mawthooq.Application.Categories.Exceptions;
 using Mawthooq.Application.Products.Commands.Mappers;
 using Mawthooq.Application.Products.Exceptions;
 using Mawthooq.Domain.Categories;
+using Mawthooq.Domain.Categories.ValueObjects;
 using Mawthooq.Domain.Products;
+using Mawthooq.Domain.Products.ValueObjects;
 
 namespace Mawthooq.Application.Products.Commands.UseCases.ChangeProductCategory
 {
@@ -32,17 +34,19 @@ namespace Mawthooq.Application.Products.Commands.UseCases.ChangeProductCategory
 
             ChangeProductCategoryValidator.Validate(request);
 
-            var (product, _) = await _productRepository.GetByIdAsync(request.ProductId.ToDomain(), cancellationToken);
+            var (product, _) = await _productRepository.GetByIdAsync(ProductId.From(request.ProductId), cancellationToken);
 
             if (product is null)
-                throw new ProductNotFoundException(request.ProductId.Value);
+                throw new ProductNotFoundException(request.ProductId);
 
-            var newCategoryExists = await _categoryRepository.ExistsAndActiveAsync(request.CategoryId.ToDomain(), cancellationToken);
+            var categoryId = CategoryId.From(request.CategoryId);
+
+            var newCategoryExists = await _categoryRepository.ExistsAndActiveAsync(categoryId, cancellationToken);
 
             if (!newCategoryExists)
-                throw new CategoryNotFoundException(request.CategoryId.Value);
+                throw new CategoryNotFoundException(request.CategoryId);
 
-            product.ChangeCategory(request.CategoryId.ToDomain());
+            product.ChangeCategory(categoryId);
             var RowVersion = await _productRepository.UpdateAsync(product, request.RowVersion, cancellationToken);
 
             return new ChangeProductCategoryResponse(

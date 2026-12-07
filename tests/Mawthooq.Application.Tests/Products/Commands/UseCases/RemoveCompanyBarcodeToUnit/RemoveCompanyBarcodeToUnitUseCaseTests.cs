@@ -51,8 +51,8 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.RemoveCompanyBar
                 .ReturnsAsync(newRowVersion);
 
             var request = new RemoveCompanyBarcodeToUnitRequest(
-                product.ProductId.ToDto(),
-                versionId.ToDto(),
+                product.ProductId.Value,
+                versionId.Value,
                 UnitOfMeasure.Bottle,
                 barcode.ToDto(),
                 requestRowVersion);
@@ -79,8 +79,8 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.RemoveCompanyBar
                 .ReturnsAsync((product, (byte[]?)null));
 
             var request = new RemoveCompanyBarcodeToUnitRequest(
-                product.ProductId.ToDto(),
-                versionId.ToDto(),
+                product.ProductId.Value,
+                versionId.Value,
                 UnitOfMeasure.Bottle,
                 barcode.ToDto(),
                 [1, 1, 1]);
@@ -102,8 +102,8 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.RemoveCompanyBar
                 .ReturnsAsync(((Product?)null, (byte[]?)null));
 
             var request = new RemoveCompanyBarcodeToUnitRequest(
-                ProductId.New().ToDto(),
-                PackagingVersionId.New().ToDto(),
+                ProductId.New().Value,
+                PackagingVersionId.New().Value,
                 UnitOfMeasure.Bottle,
                 BarcodeEAN13Linear.New("1234567891234").ToDto(),
                 [1, 1, 1]);

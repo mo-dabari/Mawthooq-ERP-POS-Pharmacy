@@ -7,6 +7,7 @@ using Mawthooq.Application.Products.Exceptions;
 using Mawthooq.Domain.Products;
 using Mawthooq.Domain.Products.Entities;
 using Mawthooq.Domain.Products.Services;
+using Mawthooq.Domain.Products.ValueObjects;
 using Mawthooq.Domain.Products.ValueObjects.Packaging;
 
 namespace Mawthooq.Application.Products.Commands.UseCases.AddPackagingVersion
@@ -33,15 +34,15 @@ namespace Mawthooq.Application.Products.Commands.UseCases.AddPackagingVersion
         {
             ArgumentNullException.ThrowIfNull(request, nameof(request));
 
-             AddPackagingVersionValidator.Validate(request);
+            AddPackagingVersionValidator.Validate(request);
 
             var (product, _) =
                 await _productRepository.GetByIdAsync(
-                    request.ProductId.ToDomain(),
+                    ProductId.From(request.ProductId),
                     cancellationToken);
 
             if (product is null)
-                throw new ProductNotFoundException(request.ProductId.Value);
+                throw new ProductNotFoundException(request.ProductId);
 
             ProductPackaging packaging =
                 request.Packaging.ToDomain(request.Template);

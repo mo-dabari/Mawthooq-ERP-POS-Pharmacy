@@ -45,7 +45,7 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.ActivatePackagin
                 .ReturnsAsync(newRowVersion);
 
             var request = new ActivatePackagingVersionRequest(
-                product.ProductId.ToDto(), versionId.ToDto(), requestRowVersion);
+                product.ProductId.Value, versionId.ToDto().Value, requestRowVersion);
 
             var response = await _sut.ExecuteAsync(request);
 
@@ -68,7 +68,7 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.ActivatePackagin
                 .ReturnsAsync((null, null));
 
             var request = new ActivatePackagingVersionRequest(
-                ProductId.New().ToDto(), PackagingVersionId.New().ToDto(), [1, 1, 1]);
+                ProductId.New().Value, PackagingVersionId.New().Value, [1, 1, 1]);
 
             Func<Task> act = () => _sut.ExecuteAsync(request);
 

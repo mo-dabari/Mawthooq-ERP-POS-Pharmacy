@@ -32,43 +32,27 @@ namespace Mawthooq.Application.Products.Commands.UseCases.CreateProduct
                     errors))
                 {
                     RequiredValidator.ValidateAndCollect(
-                        request.ProductInformation.Sku.Value,
+                        request.ProductInformation.Sku,
                         nameof(request.ProductInformation.Sku),
                         errors);
                 }
 
-                if (RequiredValidator.ValidateAndCollect(
+
+                GuidValidator.ValidateAndCollect(
                     request.ProductInformation.CategoryId,
                     nameof(request.ProductInformation.CategoryId),
-                    errors))
-                {
-                    GuidValidator.ValidateAndCollect(
-                        request.ProductInformation.CategoryId.Value,
-                        nameof(request.ProductInformation.CategoryId),
-                        errors);
-                }
+                    errors);
 
-                if (RequiredValidator.ValidateAndCollect(
+
+                GuidValidator.ValidateAndCollect(
                     request.ProductInformation.ManufacturerId,
                     nameof(request.ProductInformation.ManufacturerId),
-                    errors))
-                {
-                    GuidValidator.ValidateAndCollect(
-                        request.ProductInformation.ManufacturerId.Value,
-                        nameof(request.ProductInformation.ManufacturerId),
-                        errors);
-                }
+                    errors);
 
-                if (RequiredValidator.ValidateAndCollect(
+                GuidValidator.ValidateAndCollect(
                     request.ProductInformation.LocalAgentId,
                     nameof(request.ProductInformation.LocalAgentId),
-                    errors))
-                {
-                    GuidValidator.ValidateAndCollect(
-                        request.ProductInformation.LocalAgentId.Value,
-                        nameof(request.ProductInformation.LocalAgentId),
-                        errors);
-                }
+                    errors);
 
                 EnumValidator.ValidateAndCollect(
                     request.ProductInformation.Template,

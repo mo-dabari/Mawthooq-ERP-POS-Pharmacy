@@ -11,6 +11,7 @@ using Mawthooq.Application.Manufacturers.Exceptions;
 using Mawthooq.Application.Products.Commands.Mappers;
 using Mawthooq.Application.Products.Exceptions;
 using Mawthooq.Domain.Categories;
+using Mawthooq.Domain.Categories.ValueObjects;
 using Mawthooq.Domain.LocalAgents;
 using Mawthooq.Domain.LocalAgents.ValueObjects;
 using Mawthooq.Domain.Manufacturers;
@@ -61,21 +62,21 @@ namespace Mawthooq.Application.Products.Commands.UseCases.CreateProduct
                 request.ProductInformation;
 
             var (category, _) = await _categoryRepository.GetByIdAsync(
-                info.CategoryId.ToDomain(),
+                CategoryId.From(info.CategoryId),
                 cancellationToken);
 
             if (category == null)
-                throw new CategoryNotFoundException(info.CategoryId.Value);
+                throw new CategoryNotFoundException(info.CategoryId);
 
-            ManufacturerId manufacturerId = ManufacturerId.From(info.ManufacturerId.Value);
+            ManufacturerId manufacturerId = ManufacturerId.From(info.ManufacturerId);
             if (!await _manufacturerRepository.ExistsAndActiveAsync(manufacturerId, cancellationToken))
-                throw new ManufacturerNotFoundException(info.ManufacturerId.Value);
+                throw new ManufacturerNotFoundException(info.ManufacturerId);
 
-            LocalAgentId localAgentId = LocalAgentId.From(info.LocalAgentId.Value);
+            LocalAgentId localAgentId = LocalAgentId.From(info.LocalAgentId);
             if (!await _localAgentRepository.ExistsAndActiveAsync(localAgentId, cancellationToken))
-                throw new LocalAgentNotFoundException(info.LocalAgentId.Value);
+                throw new LocalAgentNotFoundException(info.LocalAgentId);
 
-            SKU sKU = info.Sku.ToDomain();
+            SKU sKU = SKU.Create(info.Sku);
 
             if (await _productRepository.ExistsBySkuAsync(sKU, cancellationToken))
                 throw new DuplicateSkuException(sKU.Value);

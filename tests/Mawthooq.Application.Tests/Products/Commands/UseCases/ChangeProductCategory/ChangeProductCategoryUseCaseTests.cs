@@ -40,8 +40,8 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.ChangeProductCat
             byte[] newRowVersion = [2, 2, 2];
 
             var request = new ChangeProductCategoryRequest(
-                productValid.ProductId.ToDto(),
-                newCategoryId.ToDto(),
+                productValid.ProductId.Value,
+                newCategoryId.Value,
                 requestRowVersion);
 
             _productRepositoryMock
@@ -129,8 +129,8 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.ChangeProductCat
         private static ChangeProductCategoryRequest CreateValidRequest()
         {
             return new ChangeProductCategoryRequest(
-                ProductId.New().ToDto(),
-                CategoryId.New().ToDto(),
+                ProductId.New().Value,
+                CategoryId.New().Value,
                 [1, 1, 1]);
         }
     }

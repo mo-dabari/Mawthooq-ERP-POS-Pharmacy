@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Mawthooq.Application.Products.Commands.Mappers;
 using Mawthooq.Application.Products.Exceptions;
 using Mawthooq.Domain.Products;
+using Mawthooq.Domain.Products.ValueObjects;
 
 namespace Mawthooq.Application.Products.Commands.UseCases.AddingNewBarcodeToUnit
 {
@@ -27,23 +28,23 @@ namespace Mawthooq.Application.Products.Commands.UseCases.AddingNewBarcodeToUnit
 
             AddingNewBarcodeToUnitValidator.Validate(request);
 
-            var (product, _) = await _productRepository.GetByIdAsync(request.ProductId.ToDomain(), cancellationToken);
+            var (product, _) = await _productRepository.GetByIdAsync(ProductId.From(request.ProductId), cancellationToken);
 
             if (product is null)
-                throw new ProductNotFoundException(request.ProductId.Value);
+                throw new ProductNotFoundException(request.ProductId);
 
             if (await _productRepository.ExistsByBarcodeAsync(request.Barcode.ToDomain(), cancellationToken))
                 throw new DuplicateBarcodeException(request.Barcode.Value);
 
             product.AddCompanyBarcodeToVersion(
-                request.PackagingVersionId.ToDomain(),
+                PackagingVersionId.From(request.PackagingVersionId),
                 request.Unit,
                 request.Barcode.ToDomain());
 
             byte[] newRowVersion = await _productRepository.UpdateAsync(product, request.RowVersion, cancellationToken);
 
             var packagingVersion = product.PackagingVersions
-                .Single(pv => pv.PackagingVersionId.Value == request.PackagingVersionId.Value);
+                .Single(pv => pv.PackagingVersionId.Value == request.PackagingVersionId);
 
             var unit = packagingVersion
                 .Units.Single(u => u.Unit == request.Unit);

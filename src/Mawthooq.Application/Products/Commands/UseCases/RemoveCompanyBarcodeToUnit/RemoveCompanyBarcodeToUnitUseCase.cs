@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Mawthooq.Application.Products.Commands.Mappers;
 using Mawthooq.Application.Products.Exceptions;
 using Mawthooq.Domain.Products;
+using Mawthooq.Domain.Products.ValueObjects;
 
 namespace Mawthooq.Application.Products.Commands.UseCases.RemoveCompanyBarcodeToUnit
 {
@@ -27,10 +28,10 @@ namespace Mawthooq.Application.Products.Commands.UseCases.RemoveCompanyBarcodeTo
 
             RemoveCompanyBarcodeToUnitValidator.Validate(request);
 
-            var (product, _) = await _productRepository.GetByIdAsync(request.ProductId.ToDomain(), cancellationToken);
+            var (product, _) = await _productRepository.GetByIdAsync(ProductId.From(request.ProductId), cancellationToken);
 
             if (product is null)
-                throw new ProductNotFoundException(request.ProductId.Value);
+                throw new ProductNotFoundException(request.ProductId);
 
             var barcode = request.Barcode.ToDomain();
             var existsInProduct = product.PackagingVersions
@@ -41,14 +42,14 @@ namespace Mawthooq.Application.Products.Commands.UseCases.RemoveCompanyBarcodeTo
                 throw new BarcodeNotFoundException(request.Barcode.Value);
 
             product.RemoveCompanyBarcodeFromVersion(
-                request.PackagingVersionId.ToDomain(),
+                PackagingVersionId.From(request.PackagingVersionId),
                 request.Unit,
                 request.Barcode.ToDomain());
 
             byte[] newRowVersion = await _productRepository.UpdateAsync(product, request.RowVersion, cancellationToken);
 
             var PackagingVersion = product.PackagingVersions
-                .Single(pv => pv.PackagingVersionId.Value == request.PackagingVersionId.Value);
+                .Single(pv => pv.PackagingVersionId.Value == request.PackagingVersionId);
 
             var unit = PackagingVersion
                 .Units.Single(u => u.Unit == request.Unit);
