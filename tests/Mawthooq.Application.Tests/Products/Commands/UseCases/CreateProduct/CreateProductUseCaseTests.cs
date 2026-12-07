@@ -11,6 +11,7 @@ using Mawthooq.Application.LocalAgents.DTOs;
 using Mawthooq.Application.LocalAgents.Exceptions;
 using Mawthooq.Application.Manufacturers.DTOs;
 using Mawthooq.Application.Manufacturers.Exceptions;
+using Mawthooq.Application.Products.Commands.DTOs;
 using Mawthooq.Application.Products.Commands.Mappers;
 using Mawthooq.Application.Products.Commands.UseCases.CreateProduct;
 using Mawthooq.Application.Products.Exceptions;
@@ -340,10 +341,10 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.CreateProduct
         {
             var basicInfo = new BasicInformation(
                 "Panadol Extra",
-                SKU.Create("PANADOL-0001").ToDto(),
-                categoryId.ToDto(),
-                new ManufacturerIdDto(Guid.NewGuid()),
-                new LocalAgentIdDto(Guid.NewGuid()),
+                SKU.Create("PANADOL-0001").ToDto().Value,
+                categoryId.ToDto().Value,
+                new ManufacturerIdDto(Guid.NewGuid()).Value,
+                new LocalAgentIdDto(Guid.NewGuid()).Value,
                 PackagingTemplate.SingleUnit,
                 new ImageDto("products/1/default.png", "default.png", "image/png"),
                 true,
@@ -360,10 +361,10 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.CreateProduct
         {
             var basicInfo = new BasicInformation(
                 "Panadol Extra",
-                SKU.Create("PANADOL-0001").ToDto(),
-                categoryId.ToDto(),
-                new ManufacturerIdDto(Guid.NewGuid()),
-                new LocalAgentIdDto(Guid.NewGuid()),
+                SKU.Create("PANADOL-0001").ToDto().Value,
+                categoryId.ToDto().Value,
+                new ManufacturerIdDto(Guid.NewGuid()).Value,
+                new LocalAgentIdDto(Guid.NewGuid()).Value,
                 PackagingTemplate.SingleUnit,
                 new ImageDto("products/1/default.png", "default.png", "image/png"),
                 true,

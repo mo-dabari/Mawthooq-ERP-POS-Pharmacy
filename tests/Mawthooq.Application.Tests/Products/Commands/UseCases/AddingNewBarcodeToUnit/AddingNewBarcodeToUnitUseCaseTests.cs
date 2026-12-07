@@ -53,8 +53,8 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.AddingNewBarcode
                 .ReturnsAsync(newRowVersion);
 
             var request = new AddingNewBarcodeToUnitRequest(
-                product.ProductId.ToDto(),
-                versionId.ToDto(),
+                product.ProductId.Value,
+                versionId.ToDto().Value,
                 UnitOfMeasure.Bottle,
                 barcode.ToDto(),
                 requestRowVersion);
@@ -146,8 +146,8 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.AddingNewBarcode
         private static AddingNewBarcodeToUnitRequest CreateValidRequest(Product product)
         {
             return new AddingNewBarcodeToUnitRequest(
-                product.ProductId.ToDto(),
-                product.PackagingVersions[0].PackagingVersionId.ToDto(),
+                product.ProductId.Value,
+                product.PackagingVersions[0].PackagingVersionId.ToDto().Value,
                 UnitOfMeasure.Bottle,
                 BarcodeEAN13Linear.New("1234567891234").ToDto(),
                 [1, 1, 1]);
@@ -158,8 +158,8 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.AddingNewBarcode
             var product = ProductTestFactory.CreateValidProduct();
 
             return new AddingNewBarcodeToUnitRequest(
-                product.ProductId.ToDto(),
-                product.PackagingVersions[0].PackagingVersionId.ToDto(),
+                product.ProductId.Value,
+                product.PackagingVersions[0].PackagingVersionId.Value,
                 UnitOfMeasure.Bottle,
                 null!,
                 [1, 1, 1]);

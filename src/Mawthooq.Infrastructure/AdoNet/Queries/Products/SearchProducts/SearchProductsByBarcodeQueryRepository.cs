@@ -11,8 +11,10 @@ namespace Mawthooq.Infrastructure.AdoNet.Queries.Products.SearchProducts
     {
         private const string ByBarcodeSql = """
         SELECT
-            TOP (@MaxResults)
-            p.ProductId, p.TradeName, p.Sku, c.Name AS CategoryName, p.Status, MIN(b.Value) AS MatchedBarcode
+            p.ProductId, p.TradeName, p.Sku, p.Status,
+            c.Name AS CategoryName,
+            MIN(b.Value) AS MatchedBarcode,
+            COUNT(*) OVER() AS TotalCount
 
         FROM
             dbo.Barcodes b
@@ -44,11 +46,13 @@ namespace Mawthooq.Infrastructure.AdoNet.Queries.Products.SearchProducts
             p.ProductId, p.TradeName, p.Sku, c.Name, p.Status
 
         ORDER BY
-            p.TradeName, p.ProductId;
+            p.TradeName, p.ProductId
+
+            OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;
         """;
 
         public SearchProductsByBarcodeQueryRepository(IDbConnectionProvider connectionProvider) : base(connectionProvider) { }
-        public override ProductSearchBy SearchBy => ProductSearchBy.Barcode;
+        public override ProductSearchBy SearchBy => ProductSearchBy.InternalBarcode;
         protected override string Sql => ByBarcodeSql;
     }
 }

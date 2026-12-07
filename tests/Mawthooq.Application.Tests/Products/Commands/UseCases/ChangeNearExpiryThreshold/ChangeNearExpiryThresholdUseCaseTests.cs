@@ -41,7 +41,7 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.ChangeNearExpiry
                 .ReturnsAsync(newRowVersion);
 
             var request = new ChangeNearExpiryThresholdRequest(
-                product.ProductId.ToDto(), Product.MinDays, requestRowVersion);
+                product.ProductId.Value, Product.MinDays, requestRowVersion);
 
             var response = await _sut.ExecuteAsync(request);
 
@@ -62,7 +62,7 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.ChangeNearExpiry
                 .ReturnsAsync((null, null));
 
             var request = new ChangeNearExpiryThresholdRequest(
-                ProductId.New().ToDto(), Product.MinDays, [1, 1, 1]);
+                ProductId.New().Value, Product.MinDays, [1, 1, 1]);
 
             Func<Task> act = () => _sut.ExecuteAsync(request);
 
@@ -79,7 +79,7 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.ChangeNearExpiry
         public async Task Should_ThrowValidationException_When_ChangeNearExpiryThresholdInvalid(int threshold)
         {
             var request = new ChangeNearExpiryThresholdRequest(
-                ProductId.New().ToDto(), threshold, [1, 1, 1]);
+                ProductId.New().Value, threshold, [1, 1, 1]);
 
             Func<Task> act = () => _sut.ExecuteAsync(request);
 

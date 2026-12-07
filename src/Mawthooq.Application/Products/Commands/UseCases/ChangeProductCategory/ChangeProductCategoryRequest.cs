@@ -8,7 +8,7 @@ using Mawthooq.Application.Products.Commands.DTOs;
 namespace Mawthooq.Application.Products.Commands.UseCases.ChangeProductCategory
 {
     public record class ChangeProductCategoryRequest(
-        ProductIdDto ProductId,
-        CategoryIdDto CategoryId,
+        Guid ProductId,
+        Guid CategoryId,
          byte[] RowVersion);
 }

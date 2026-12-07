@@ -35,8 +35,8 @@ namespace Mawthooq.Infrastructure.AdoNet.Queries.Products.GetProducts
 
             if (!string.IsNullOrWhiteSpace(query.SearchText))
             {
-                whereClauses.Add("p.TradeName LIKE @SearchText ESCAPE '\'");
-                command.Parameters.Add("@SearchText", SqlDbType.NVarChar, 100).Value = $"%{SqlLike.Escape(query.SearchText)}%";
+                whereClauses.Add("p.TradeName LIKE @SearchText ESCAPE '\\'");
+                command.Parameters.Add("@SearchText", SqlDbType.NVarChar, 256).Value = $"%{SqlLike.Escape(query.SearchText)}%";
             }
 
             if (query.FilterByCategoryId is Guid categoryId)

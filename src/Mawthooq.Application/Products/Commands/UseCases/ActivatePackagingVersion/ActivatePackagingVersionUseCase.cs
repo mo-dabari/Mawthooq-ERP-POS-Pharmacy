@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Mawthooq.Application.Products.Commands.DTOs;
 using Mawthooq.Application.Products.Commands.Mappers;
 using Mawthooq.Application.Products.Exceptions;
 using Mawthooq.Domain.Products;
+using Mawthooq.Domain.Products.ValueObjects;
 
 namespace Mawthooq.Application.Products.Commands.UseCases.ActivatePackagingVersion
 {
@@ -25,20 +27,20 @@ namespace Mawthooq.Application.Products.Commands.UseCases.ActivatePackagingVersi
 
             ActivatePackagingVersionValidator.Validate(request);
 
-            var (product, _) = await _productRepository.GetByIdAsync(request.ProductId.ToDomain(), cancellationToken);
+            var (product, _) = await _productRepository.GetByIdAsync(ProductId.From(request.ProductId), cancellationToken);
 
             if (product is null)
-                throw new ProductNotFoundException(request.ProductId.Value);
+                throw new ProductNotFoundException(request.ProductId);
 
-            product.ActivatePackagingVersions(request.PackagingVersionId.ToDomain());
+            product.ActivatePackagingVersions(PackagingVersionId.From(request.PackagingVersionId));
 
             var newRowVersion = await _productRepository.UpdateAsync(product, request.RowVersion, cancellationToken);
 
             return new ActivatePackagingVersionResponse(
                 product.ProductId.ToDto(),
-                request.PackagingVersionId,
+                new PackagingVersionIdDto(request.PackagingVersionId),
                 product.PackagingVersions.Single(
-                    pv => pv.PackagingVersionId.Value == request.PackagingVersionId.ToDomain().Value).Status,
+                    pv => pv.PackagingVersionId.Value == request.PackagingVersionId).Status,
                 newRowVersion);
         }
     }

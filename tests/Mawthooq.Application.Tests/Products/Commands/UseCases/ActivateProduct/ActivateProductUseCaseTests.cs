@@ -42,7 +42,7 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.ActivateProduct
             .Setup(pr => pr.UpdateAsync(productValid, requestRowVersion, It.IsAny<CancellationToken>()))
             .ReturnsAsync(newRowVersion);
 
-            var request = new ActivateProductRequest(productValid.ProductId.ToDto(), requestRowVersion);
+            var request = new ActivateProductRequest(productValid.ProductId.Value, requestRowVersion);
 
             var response = await _sut.ExecuteAsync(request);
 
@@ -60,7 +60,7 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.ActivateProduct
                 .Setup(pr => pr.GetByIdAsync(It.IsAny<ProductId>(), It.IsAny<CancellationToken>()))
                 .ReturnsAsync((null, null));
 
-            var request = new ActivateProductRequest(ProductId.New().ToDto(), [1, 1, 1]);
+            var request = new ActivateProductRequest(ProductId.New().Value, [1, 1, 1]);
 
             Func<Task> act = () => _sut.ExecuteAsync(request);
             await act.Should().ThrowAsync<ProductNotFoundException>();

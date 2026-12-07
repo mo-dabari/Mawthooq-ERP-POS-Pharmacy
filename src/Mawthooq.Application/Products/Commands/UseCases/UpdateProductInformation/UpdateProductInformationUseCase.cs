@@ -11,7 +11,9 @@ using Mawthooq.Application.Common.Validation;
 using Mawthooq.Application.Products.Commands.Mappers;
 using Mawthooq.Application.Products.Exceptions;
 using Mawthooq.Domain.Categories;
+using Mawthooq.Domain.Categories.ValueObjects;
 using Mawthooq.Domain.Products;
+using Mawthooq.Domain.Products.ValueObjects;
 
 namespace Mawthooq.Application.Products.Commands.UseCases.UpdateProductInformation
 {
@@ -34,13 +36,13 @@ namespace Mawthooq.Application.Products.Commands.UseCases.UpdateProductInformati
 
             UpdateProductInformationValidator.Validate(request);
 
-            var (product, _) = await _productRepository.GetByIdAsync(request.ProductId.ToDomain(), cancellationToken);
+            var (product, _) = await _productRepository.GetByIdAsync(ProductId.From(request.ProductId), cancellationToken);
             if (product is null)
-                throw new ProductNotFoundException(request.ProductId.Value);
+                throw new ProductNotFoundException(request.ProductId);
 
-            var (category, _) = await _categoryRepository.GetByIdAsync(request.CategoryId.ToDomain(), cancellationToken);
+            var (category, _) = await _categoryRepository.GetByIdAsync(CategoryId.From(request.CategoryId), cancellationToken);
             if (category is null)
-                throw new CategoryNotFoundException(request.CategoryId.Value);
+                throw new CategoryNotFoundException(request.CategoryId);
 
             if (product.RequiresExpiryTracking)
             {

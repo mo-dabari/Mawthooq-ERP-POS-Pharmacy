@@ -9,8 +9,8 @@ using Mawthooq.Domain.Products.Enums;
 namespace Mawthooq.Application.Products.Commands.UseCases.AddingNewBarcodeToUnit
 {
     public record class AddingNewBarcodeToUnitRequest(
-        ProductIdDto ProductId,
-        PackagingVersionIdDto PackagingVersionId,
+        Guid ProductId,
+        Guid PackagingVersionId,
         UnitOfMeasure Unit,
         BarcodeDto Barcode,
         byte[] RowVersion);

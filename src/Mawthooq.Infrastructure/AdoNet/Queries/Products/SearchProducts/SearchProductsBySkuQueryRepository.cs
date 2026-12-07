@@ -12,7 +12,8 @@ namespace Mawthooq.Infrastructure.AdoNet.Queries.Products.SearchProducts
         private const string BySkuSql = SelectWithPrimaryBarcode + """
 
         WHERE p.Sku LIKE @SearchText ESCAPE '\'
-        ORDER BY p.Sku, p.ProductId;
+        ORDER BY p.Sku, p.ProductId
+        OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;
         """;
 
         public SearchProductsBySkuQueryRepository(IDbConnectionProvider connectionProvider) : base(connectionProvider) { }

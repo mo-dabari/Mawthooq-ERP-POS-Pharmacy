@@ -17,7 +17,7 @@ namespace Mawthooq.Application.Products.Queries.UseCases.GetProducts
             _getProductsQueryRepository = getProductsQueryRepository;
         }
 
-        public Task<PagedResult<GetProductsItemDto>> HandleAsync(
+        public async Task<PagedResult<GetProductsItemDto>> HandleAsync(
             GetProductsQuery query,
             CancellationToken cancellationToken = default)
         {
@@ -25,7 +25,11 @@ namespace Mawthooq.Application.Products.Queries.UseCases.GetProducts
 
             GetProductsQueryValidator.Validate(query);
 
-            return _getProductsQueryRepository.GetProductsAsync(query, cancellationToken);
+            var result = await _getProductsQueryRepository.GetProductsAsync(query, cancellationToken);
+
+            PageGuard.EnsurePageExists(result, query.PageNumber);
+
+            return result;
         }
     }
 }

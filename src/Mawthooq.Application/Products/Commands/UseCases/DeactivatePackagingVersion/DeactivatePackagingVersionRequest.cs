@@ -8,7 +8,7 @@ using Mawthooq.Domain.Products.Enums;
 namespace Mawthooq.Application.Products.Commands.UseCases.DeactivatePackagingVersion
 {
     public record class DeactivatePackagingVersionRequest(
-        ProductIdDto ProductId,
-        PackagingVersionIdDto PackagingVersionId,
+        Guid ProductId,
+        Guid PackagingVersionId,
         byte[] RowVersion);
 }

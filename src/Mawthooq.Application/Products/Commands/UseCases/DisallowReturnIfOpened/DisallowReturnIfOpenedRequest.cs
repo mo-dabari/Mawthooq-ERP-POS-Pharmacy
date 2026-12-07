@@ -8,6 +8,6 @@ using Mawthooq.Domain.Products.ValueObjects;
 namespace Mawthooq.Application.Products.Commands.UseCases.DisallowReturnIfOpened
 {
     public record class DisallowReturnIfOpenedRequest(
-        ProductIdDto ProductId,
+        Guid ProductId,
         byte[] RowVersion);
 }

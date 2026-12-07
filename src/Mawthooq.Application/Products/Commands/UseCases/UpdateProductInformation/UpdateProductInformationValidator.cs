@@ -14,11 +14,10 @@ namespace Mawthooq.Application.Products.Commands.UseCases.UpdateProductInformati
         {
             List<string> errors = new();
 
-            if (RequiredValidator.ValidateAndCollect(request.ProductId, nameof(request.ProductId), errors))
-                GuidValidator.ValidateAndCollect(
-                    request.ProductId.Value,
-                    nameof(request.ProductId.Value),
-                    errors);
+            GuidValidator.ValidateAndCollect(
+                request.ProductId,
+                nameof(request.ProductId),
+                errors);
 
             StringValidator.ValidateAndCollect(
                 request.TradeName,
@@ -26,11 +25,10 @@ namespace Mawthooq.Application.Products.Commands.UseCases.UpdateProductInformati
                 Product.MaxTradeNameLength,
                 errors);
 
-            if (RequiredValidator.ValidateAndCollect(request.CategoryId, nameof(request.CategoryId), errors))
-                GuidValidator.ValidateAndCollect(
-                    request.CategoryId.Value,
-                    nameof(request.CategoryId.Value),
-                    errors);
+            GuidValidator.ValidateAndCollect(
+                request.CategoryId,
+                nameof(request.CategoryId),
+                errors);
 
             ImageValidator.Validate(request.Image, nameof(request.Image), errors);
 

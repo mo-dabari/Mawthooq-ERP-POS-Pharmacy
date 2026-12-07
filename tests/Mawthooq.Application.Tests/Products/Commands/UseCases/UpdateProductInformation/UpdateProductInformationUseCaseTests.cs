@@ -58,9 +58,9 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.UpdateProductInf
                 .ReturnsAsync(newRowVersion);
 
             var request = new UpdateProductInformationRequest(
-                product.ProductId.ToDto(),
+                product.ProductId.Value,
                 "Panadol Ultra",
-                newCategory.CategoryId.ToDto(),
+                newCategory.CategoryId.Value,
                 newImage,
                 CanBeReturnedIfOpened: false,
                 NearExpiryThresholdInDays: Product.MinDays,
@@ -145,7 +145,7 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.UpdateProductInf
                 .ReturnsAsync((category, null));
 
             var request = new UpdateProductInformationRequest(
-                product.ProductId.ToDto(), "Panadol Ultra", category.CategoryId.ToDto(),
+                product.ProductId.Value, "Panadol Ultra", category.CategoryId.Value,
                 new ImageDto("products/1/new-image.png", "new-image.png", "image/png"),
                 CanBeReturnedIfOpened: false, NearExpiryThresholdInDays: threshold, RowVersion: [1, 1, 1]);
 
@@ -182,7 +182,7 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.UpdateProductInf
                 .ReturnsAsync(newRowVersion);
 
             var request = new UpdateProductInformationRequest(
-                product.ProductId.ToDto(), "Digital Thermometer Pro", category.CategoryId.ToDto(),
+                product.ProductId.Value, "Digital Thermometer Pro", category.CategoryId.Value,
                 new ImageDto("products/1/new-image.png", "new-image.png", "image/png"),
                 CanBeReturnedIfOpened: false, NearExpiryThresholdInDays: requestedThreshold, RowVersion: rowVersion);
 
@@ -203,9 +203,9 @@ namespace Mawthooq.Application.Tests.Products.Commands.UseCases.UpdateProductInf
         private static UpdateProductInformationRequest CreateValidRequest(ProductId productId, CategoryId categoryId)
         {
             return new UpdateProductInformationRequest(
-                productId.ToDto(),
+                productId.Value,
                 "Panadol Ultra",
-                categoryId.ToDto(),
+                categoryId.Value,
                 new ImageDto("products/1/new-image.png", "new-image.png", "image/png"),
                 CanBeReturnedIfOpened: false,
                 NearExpiryThresholdInDays: 100,
